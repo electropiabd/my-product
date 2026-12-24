@@ -43,7 +43,6 @@ button:hover {
   background: #9c27a0;
 }
 
-  transform: scale(1.03);
 
 .products {
   display: flex;
@@ -52,6 +51,7 @@ button:hover {
   gap: 20px;
   padding: 20px;
 }
+
 
 .products .card {
   width: 320px;
