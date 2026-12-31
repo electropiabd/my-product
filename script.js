@@ -1,4 +1,4 @@
-const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cart = JSON.parse(localStorage.getItem("cart-v2")) || [];
 
 const buttons = document.querySelectorAll(".add-btn");
 const countEl = document.querySelector("#cart-count");
@@ -8,10 +8,16 @@ const clearBtn = document.querySelector("#clear-cart");
 
 buttons.forEach(function (button) {
   button.addEventListener("click", function () {
-    cart.push({
-      name: button.dataset.name,
-      price: Number(button.dataset.price)
+    const name = button.dataset.name;
+    const found = cart.find(function (item) {
+      return item.name === name;
     });
+
+    if (found) {
+      found.qty = found.qty + 1;
+    } else {
+      cart.push({ name: name, price: Number(button.dataset.price), qty: 1 });
+    }
     showCart();
   });
 });
@@ -21,29 +27,49 @@ clearBtn.addEventListener("click", function () {
   showCart();
 });
 
+function makeButton(label, onClick) {
+  const btn = document.createElement("button");
+  btn.textContent = label;
+  btn.addEventListener("click", onClick);
+  return btn;
+}
+
 function showCart() {
   listEl.innerHTML = "";
   let total = 0;
+  let count = 0;
 
   cart.forEach(function (item, index) {
+    const subtotal = item.price * item.qty;
     const li = document.createElement("li");
-    li.textContent = item.name + " - Tk " + item.price.toLocaleString("en-US") + " ";
+    li.textContent = item.name + " x " + item.qty + " - Tk " + subtotal.toLocaleString("en-US");
 
-    const removeBtn = document.createElement("button");
-    removeBtn.textContent = "Remove";
-    removeBtn.addEventListener("click", function () {
+    li.appendChild(makeButton("-", function () {
+      item.qty = item.qty - 1;
+      if (item.qty === 0) {
+        cart.splice(index, 1);
+      }
+      showCart();
+    }));
+
+    li.appendChild(makeButton("+", function () {
+      item.qty = item.qty + 1;
+      showCart();
+    }));
+
+    li.appendChild(makeButton("Remove", function () {
       cart.splice(index, 1);
       showCart();
-    });
+    }));
 
-    li.appendChild(removeBtn);
     listEl.appendChild(li);
-    total = total + item.price;
+    total = total + subtotal;
+    count = count + item.qty;
   });
 
-  countEl.textContent = cart.length;
+  countEl.textContent = count;
   totalEl.textContent = total.toLocaleString("en-US");
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem("cart-v2", JSON.stringify(cart));
 }
 
 showCart();
