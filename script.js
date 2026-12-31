@@ -1,22 +1,31 @@
-console.log("script loaded", document.querySelectorAll(".card button").length);
+const cart = [];
 
-
-
-const cartCount = document.querySelector("#cart-count");
-const buttons = document.querySelectorAll(".card button");
-
-let count = 0;
+const buttons = document.querySelectorAll(".add-btn");
+const countEl = document.querySelector("#cart-count");
+const listEl = document.querySelector("#cart-list");
+const totalEl = document.querySelector("#cart-total");
 
 buttons.forEach(function (button) {
   button.addEventListener("click", function () {
-    count = count + 1;
-    cartCount.textContent = count;
-      
-    button.textContent = "Added ✓";
-
-    setTimeout(function () {
-      button.textContent = "Add to cart";
-    }, 1000);
+    cart.push({
+      name: button.dataset.name,
+      price: Number(button.dataset.price)
+    });
+    showCart();
   });
 });
 
+function showCart() {
+  listEl.innerHTML = "";
+  let total = 0;
+
+  cart.forEach(function (item) {
+    const li = document.createElement("li");
+    li.textContent = item.name + " - Tk " + item.price.toLocaleString("en-US");
+    listEl.appendChild(li);
+    total = total + item.price;
+  });
+
+  countEl.textContent = cart.length;
+  totalEl.textContent = total.toLocaleString("en-US");
+}
