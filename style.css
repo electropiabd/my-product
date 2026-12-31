@@ -103,3 +103,26 @@ body {
 .menu a:hover {
   color: #fbbf24;
 }
+
+.cart {
+  max-width: 840px;
+  margin: 24px auto;
+  padding: 16px 24px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart li {
+  margin-bottom: 8px;
+}
+
+.cart button {
+  width: auto;
+  margin-left: 12px;
+  padding: 6px 14px;
+}
+
+.cart #clear-cart {
+  margin-left: 0;
+}
